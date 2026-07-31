@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>404 — Page not found · Deepak Inugala</title>
+  <meta name="description" content="This page doesn't exist. Head back to the portfolio." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/portfolio/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    .nf { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 4rem 1rem; }
+    .nf-code {
+      font: 800 clamp(6rem, 20vw, 12rem)/1 'JetBrains Mono', monospace;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      letter-spacing: -0.05em;
+    }
+    .nf h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin: 0.5rem 0 0.75rem; }
+    .nf p  { color: var(--text-dim); max-width: 48ch; margin: 0 auto 2rem; }
+    .nf-links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/portfolio/"><span class="brand-mark">DI</span><span class="brand-text">Deepak Inugala</span></a>
+      <nav><ul class="nav-links">
+        <li><a href="/portfolio/#about">About</a></li>
+        <li><a href="/portfolio/#experience">Experience</a></li>
+        <li><a href="/portfolio/case-studies/">Case Studies</a></li>
+        <li><a href="/portfolio/#cv">Resumes</a></li>
+        <li><a href="/portfolio/#contact">Contact</a></li>
+      </ul></nav>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">
+        <span class="theme-icon-dark">&#9789;</span><span class="theme-icon-light">&#9788;</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="nf">
+      <div>
+        <div class="nf-code" aria-hidden="true">404</div>
+        <h1>Page not found</h1>
+        <p>The link you followed is broken or the page has moved. Try one of these instead.</p>
+        <div class="nf-links">
+          <a class="btn primary" href="/portfolio/">Back to home</a>
+          <a class="btn ghost" href="/portfolio/case-studies/">Browse case studies</a>
+          <a class="btn ghost" href="/portfolio/#cv">Download a CV</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container foot">
+      <p>&copy; <span id="year"></span> Deepak Inugala · <a href="/portfolio/">Portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="/portfolio/script.js" defer></script>
+</body>
+</html>

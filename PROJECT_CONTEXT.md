@@ -51,8 +51,10 @@
 ├── script.js                   ← Theme toggle, nav, year, small UI helpers
 ├── chatbot.js                  ← In-browser chatbot KB + UI (zero-API-key by default)
 ├── llms.txt                    ← AI-readable profile summary (llms.txt convention)
-├── robots.txt                  ← (if present) crawler hints
-├── sitemap.xml                 ← (if present) SEO sitemap
+├── robots.txt                  ← Crawler hints (points at sitemap.xml)
+├── sitemap.xml                 ← SEO sitemap of all pages
+├── 404.html                    ← Custom 404 page (site-styled)
+├── og-image.svg                ← 1200×630 social-share card (OpenGraph + Twitter)
 ├── README.md                   ← Repo readme, Cloudflare Worker upgrade docs
 ├── PROJECT_CONTEXT.md          ← THIS FILE — LLM/dev onboarding (deep reference)
 ├── SYSTEM_PROMPT.md            ← Short rules file — paste into LLM system/instructions slot
@@ -196,12 +198,16 @@ If you change one, change all three. The LinkedIn export PDF in the repo root
 
 Captured here so other LLMs don't re-propose the same items endlessly:
 
-- [ ] Custom OpenGraph / Twitter social-card image (1200×630 PNG).
+- [x] Custom OpenGraph / Twitter social-card image (`og-image.svg`, 1200×630).
+      *Note: SVG works on Discord/Slack/most crawlers. For maximum
+      Twitter/LinkedIn/Facebook rendering, export to PNG (any SVG→PNG tool
+      or `rsvg-convert og-image.svg -o og-image.png -w 1200 -h 630`) and
+      update the meta tags to point at the PNG.*
+- [x] `sitemap.xml` + `robots.txt` for SEO discoverability.
+- [x] Print stylesheet so Cmd+P yields a clean one-page profile.
+- [x] Custom 404 page matching the site theme (`404.html`).
 - [ ] Two more case studies: (a) MLOps pipeline end-to-end, (b) FAB FGB–NBAD
       merger integration.
-- [ ] `sitemap.xml` + `robots.txt` for SEO discoverability.
-- [ ] Print stylesheet so Cmd+P yields a clean one-page profile.
-- [ ] Custom 404 page matching the site theme.
 - [ ] Pinned GitHub repos / public artefacts section (if/when public OSS exists).
 - [ ] Optional: LinkedIn recommendations / testimonials section.
 

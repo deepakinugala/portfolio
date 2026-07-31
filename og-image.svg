@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Deepak Inugala — LLM &amp; MLOps Engineer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e14"/>
+      <stop offset="1" stop-color="#0f141b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.15" r="0.6">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .name  { font: 800 78px 'Inter','Helvetica Neue',Arial,sans-serif; fill: #e6edf3; letter-spacing: -0.02em; }
+      .role  { font: 600 40px 'Inter','Helvetica Neue',Arial,sans-serif; fill: #9aa7b5; }
+      .chip  { font: 500 22px 'JetBrains Mono','SF Mono',Menlo,monospace; fill: #e6edf3; }
+      .mark  { font: 800 44px 'Inter','Helvetica Neue',Arial,sans-serif; fill: #0a0e14; }
+      .foot  { font: 500 22px 'Inter','Helvetica Neue',Arial,sans-serif; fill: #9aa7b5; }
+      .accent{ fill: url(#accent); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- brand mark -->
+  <g transform="translate(80,80)">
+    <rect width="88" height="88" rx="18" class="accent"/>
+    <text x="44" y="60" text-anchor="middle" class="mark">DI</text>
+  </g>
+
+  <!-- name + role -->
+  <g transform="translate(80,280)">
+    <text class="name">Deepak Inugala</text>
+    <text class="role" y="70">LLM &amp; MLOps Engineer · Senior SRE · AI Platform</text>
+  </g>
+
+  <!-- tech chips -->
+  <g transform="translate(80,450)">
+    <g>
+      <rect x="0"    y="0" width="140" height="46" rx="23" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="70"   y="30" text-anchor="middle" class="chip">vLLM</text>
+    </g>
+    <g>
+      <rect x="160"  y="0" width="180" height="46" rx="23" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="250"  y="30" text-anchor="middle" class="chip">LangGraph</text>
+    </g>
+    <g>
+      <rect x="360"  y="0" width="120" height="46" rx="23" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="420"  y="30" text-anchor="middle" class="chip">MCP</text>
+    </g>
+    <g>
+      <rect x="500"  y="0" width="220" height="46" rx="23" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="610"  y="30" text-anchor="middle" class="chip">NVIDIA H100/H200</text>
+    </g>
+    <g>
+      <rect x="740"  y="0" width="200" height="46" rx="23" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="840"  y="30" text-anchor="middle" class="chip">Air-Gapped LLM</text>
+    </g>
+  </g>
+
+  <!-- footer bar -->
+  <rect x="0" y="620" width="1200" height="10" class="accent"/>
+  <text x="80"   y="595" class="foot">deepakinugala.github.io/portfolio</text>
+  <text x="1120" y="595" text-anchor="end" class="foot">Abu Dhabi, UAE</text>
+</svg>
