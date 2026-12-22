@@ -48,7 +48,7 @@ Smart Nation programmes.
 
 ## Highlighted outcomes
 
-- Deployed LLMs from 7B to 72B parameters; AWQ 4-bit reduced 72B from 144GB to 36GB VRAM.
+- Deployed LLMs from 7B to 72B parameters; AWQ 4-bit reduced 72B weights from ~145GB to ~42GB.
 - Achieved P99 TTFT < 200ms at 1,000+ concurrent requests on vLLM / H100/H200.
 - Cut MLOps release cycles from weeks to hours via Kubeflow + Argo + MLflow + ArgoCD.
 - Reduced overnight SRE on-call interventions by 40% using LangGraph multi-agent

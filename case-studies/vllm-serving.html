@@ -82,16 +82,36 @@
 
           <h2>Implementation highlights</h2>
           <ul>
-            <li><strong>Quantization:</strong> AWQ 4-bit (AutoAWQ) shrank a 72B checkpoint from ~144GB → ~36GB VRAM with negligible quality loss validated against MMLU and HumanEval benchmark gates before production promotion.</li>
+            <li><strong>Quantization:</strong> AWQ 4-bit (AutoAWQ) shrinks a 72B checkpoint from ~145GB to ~42GB of weights (see <a href="#memory-sizing">memory sizing</a>), with negligible quality loss validated against MMLU and HumanEval benchmark gates before production promotion.</li>
             <li><strong>Tensor parallelism:</strong> TP=4 across NVLink-connected H200s; careful NCCL tuning and pinned CPU memory to avoid PCIe bottlenecks.</li>
             <li><strong>Continuous batching + prefix caching:</strong> vLLM's PagedAttention paired with prefix cache drove token throughput up ~3× at mixed-length conversational workloads.</li>
             <li><strong>Autoscaling:</strong> Kubernetes HPA wired to DCGM GPU utilization + vLLM queue depth metrics rather than CPU — avoided the common failure mode of scaling too late.</li>
             <li><strong>Health:</strong> liveness/readiness on <code>/health</code>, with a separate warm-up probe so Kubernetes doesn't route traffic before the model is fully loaded into VRAM.</li>
           </ul>
 
+          <h2 id="memory-sizing">Memory sizing</h2>
+          <p>AWQ is not what makes a 72B model fit on 4× H200: the FP16 weights fit there too. What it
+            buys is KV-cache room, about 29% more on that layout, which means more concurrent requests.</p>
+          <pre class="code">
+KV cache left after loading weights, one replica (calculated)
+
+GPUs       Usable    FP16 weights        AWQ 4-bit weights
+1 × H200   127 GB    does not fit         85 GB  0.26M tokens
+2 × H200   254 GB    108 GB  0.33M       212 GB  0.65M tokens
+4 × H200   508 GB    362 GB  1.11M       466 GB  1.42M tokens
+4 × H100   288 GB    143 GB  0.44M       246 GB  0.75M tokens
+8 × H100   576 GB    431 GB  1.31M       534 GB  1.63M tokens</pre>
+          <p><strong>Assumptions</strong></p>
+          <ul>
+            <li>Reference model: Qwen2.5-72B-Instruct, using the published file sizes of <a href="https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/model.safetensors.index.json">145.4 GB at 16-bit</a> and <a href="https://huggingface.co/Qwen/Qwen2.5-72B-Instruct-AWQ/blob/main/model.safetensors.index.json">41.6 GB with AWQ</a>. Exact 4-bit arithmetic gives about 36 GB; the real files also hold scales, zero points and unquantized layers.</li>
+            <li>GPU memory: <a href="https://www.nvidia.com/en-us/data-center/h200/">141 GB per H200</a> and <a href="https://www.nvidia.com/en-us/data-center/h100/">80 GB per H100 SXM</a>, with 90% given to vLLM.</li>
+            <li>KV cache at 16-bit: 2 × 80 layers × 8 KV heads × 128 dimensions × 2 bytes = 327,680 bytes per token.</li>
+            <li>Runtime overhead (activations, CUDA graphs, NCCL buffers) is left out, so real capacity is lower. These are calculated values, not production measurements, and they say nothing about latency.</li>
+          </ul>
+
           <h2>Observability</h2>
           <ul>
-            <li>vLLM Prometheus metrics: <code>e2e_request_latency_seconds</code>, <code>num_requests_running</code>, <code>gpu_cache_usage_perc</code>, <code>generation_tokens_total</code>.</li>
+            <li>vLLM Prometheus metrics: <code>e2e_request_latency_seconds</code>, <code>num_requests_running</code>, <code>kv_cache_usage_perc</code> (<code>gpu_cache_usage_perc</code> in older vLLM releases), <code>generation_tokens_total</code>.</li>
             <li>Alertmanager rules for P99 TTFT degradation, KV-cache exhaustion, and GPU hang detection.</li>
             <li>30+ Grafana dashboards covering golden signals per model, per tenant, per region.</li>
             <li>Distributed tracing across LiteLLM → vLLM for end-to-end request attribution.</li>
@@ -100,7 +120,7 @@
           <h2>Outcomes</h2>
           <ul>
             <li><strong>P99 TTFT &lt; 200 ms</strong> at 1,000+ concurrent requests.</li>
-            <li><strong>72B deployable on 4× H200</strong> via AWQ (would otherwise require 8× H100 at FP16).</li>
+            <li><strong>72B served on 4× H200</strong> with AWQ, leaving about 29% more KV-cache room than FP16 on the same GPUs (<a href="#memory-sizing">calculated</a>).</li>
             <li><strong>Zero-downtime model upgrades</strong> via Argo Rollouts + Seldon Core canary with Prometheus analysis gates.</li>
             <li>Unified OpenAI-compatible API via LiteLLM — consumers don't know or care which backend serves them.</li>
           </ul>

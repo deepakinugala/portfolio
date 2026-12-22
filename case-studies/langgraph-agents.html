@@ -66,18 +66,22 @@
       │        │
       ▼        ▼
   ┌────────┐ ┌──────────┐
-  │ Retr.  │ │ Exec.    │──► kubectl / Ansible (RBAC-scoped SA)
-  │ Agent  │ │ Agent    │    via MCP tool servers
+  │ Retr.  │ │ Exec.    │  selects the action
+  │ Agent  │ │ Agent    │
   │ Qdrant │ └──┬───────┘
   │  RAG   │    │
   └────────┘    ▼
+         HITL approval gate (destructive ops only)
+                │
+                ▼
+         kubectl / Ansible (RBAC-scoped SA)
+         via MCP tool servers
+                │
+                ▼
               ┌──────────┐
               │ Valid.   │──► Prometheus query verification
               │ Agent    │
               └──┬───────┘
-                 │
-                 ▼
-         HITL approval gate on destructive ops
                  │
                  ▼
          Audit log (MinIO + Loki) + Mattermost post</pre>

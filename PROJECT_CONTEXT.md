@@ -152,7 +152,7 @@ If you change one, change all three. The LinkedIn export PDF in the repo root
 
 ## 7. Highlighted outcomes (used across hero / case studies / chatbot)
 
-- 7B–72B model deployment; AWQ 4-bit reduced 72B 144GB → 36GB VRAM.
+- 7B–72B model deployment; AWQ 4-bit reduced 72B weights ~145GB → ~42GB.
 - P99 TTFT < 200ms at 1,000+ concurrent vLLM requests on H100/H200.
 - MLOps release cycles weeks → hours via Kubeflow + Argo + MLflow + ArgoCD.
 - –40% overnight SRE on-call via LangGraph multi-agent automation.
