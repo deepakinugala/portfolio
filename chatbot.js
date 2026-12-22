@@ -35,7 +35,7 @@
     {
       id: "vllm",
       q: ["vllm", "serving", "inference", "h100", "h200", "tensor parallel", "awq", "quantization", "ttft"],
-      a: "I run production vLLM on H100/H200 clusters — 7B to 72B models, AWQ 4-bit quantization (144GB → 36GB for 72B), tensor parallelism, continuous batching, prefix caching. P99 TTFT under 200 ms at 1,000+ concurrent. Deep dive: /case-studies/vllm-serving.html"
+      a: "I run production vLLM on H100/H200 clusters — 7B to 72B models, AWQ 4-bit quantization (~145GB → ~42GB of weights for 72B), tensor parallelism, continuous batching, prefix caching. P99 TTFT under 200 ms at 1,000+ concurrent. Deep dive: /case-studies/vllm-serving.html"
     },
     {
       id: "agents",
@@ -125,7 +125,7 @@
     {
       id: "outcomes",
       q: ["impact", "outcomes", "results", "achievements", "numbers", "metrics"],
-      a: "Selected outcomes: P99 TTFT < 200 ms at 1k+ concurrent on vLLM/H100-H200; 72B quantized 144GB → 36GB VRAM via AWQ; MLOps release cycles weeks → hours; −40% overnight on-call via LangGraph agents; −50% operational toil via MCP tool servers; 35% reduction in repeat incidents at FAB."
+      a: "Selected outcomes: P99 TTFT < 200 ms at 1k+ concurrent on vLLM/H100-H200; 72B weights cut from ~145GB to ~42GB via AWQ; MLOps release cycles weeks → hours; −40% overnight on-call via LangGraph agents; −50% operational toil via MCP tool servers; 35% reduction in repeat incidents at FAB."
     },
     {
       id: "location",

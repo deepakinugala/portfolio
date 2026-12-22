@@ -82,7 +82,7 @@
           <h2>Implementation highlights</h2>
           <ul>
             <li><strong>Offline HuggingFace mode:</strong> on the production side, <code>HF_HUB_OFFLINE=1</code> and <code>TRANSFORMERS_OFFLINE=1</code> are enforced — every artefact (model, tokenizer, config, chat template) must be present locally or the pod refuses to start.</li>
-            <li><strong>AWQ before transfer:</strong> quantizing on the bastion reduces the bytes that have to cross the diode (144GB → 36GB for a 72B model) and removes the need for GPU quantization tooling on the air-gapped side.</li>
+            <li><strong>AWQ before transfer:</strong> quantizing on the bastion reduces the bytes that have to cross the diode (~145GB → ~42GB for a 72B model) and removes the need for GPU quantization tooling on the air-gapped side.</li>
             <li><strong>Quality gates:</strong> quantized checkpoints run through MMLU and HumanEval benchmarks on the bastion; a quality regression above the configured threshold blocks transfer.</li>
             <li><strong>Registry mirrors:</strong> Harbor mirrors <code>nvcr.io</code>, <code>docker.io</code>, and <code>ghcr.io</code> — internal deployments pull only from Harbor.</li>
             <li><strong>MinIO as model registry:</strong> versioned, checksummed artefact storage with MLflow Registry pointing at MinIO. Provenance is auditable.</li>

@@ -241,7 +241,7 @@
               <p class="t-company">Group 42 (G42)</p>
               <ul>
                 <li>Lead a <strong>6-member SRE team</strong> delivering cloud and on-premises platform engineering across AI, GOVINT, OSINT, RND, and Smart Nation verticals.</li>
-                <li>Designed and deployed production LLM serving on NVIDIA H100/H200 GPU clusters — vLLM with tensor parallelism, 7B to 72B models, AWQ 4-bit quantization (144GB → 36GB), continuous batching, prefix caching; P99 TTFT &lt; 200 ms at 1,000+ concurrent requests.</li>
+                <li>Designed and deployed production LLM serving on NVIDIA H100/H200 GPU clusters — vLLM with tensor parallelism, 7B to 72B models, AWQ 4-bit quantization (72B weights: ~145GB → ~42GB), continuous batching, prefix caching; P99 TTFT &lt; 200 ms at 1,000+ concurrent requests.</li>
                 <li>Built a full GPU observability stack — Prometheus, Grafana, DCGM Exporter — with real-time visibility into GPU utilization, memory pressure, and inference throughput; 30+ dashboards.</li>
                 <li>Architected and managed multi-cluster Kubernetes (AKS, RKE2) including air-gapped on-premises deployments with <strong>MIG-partitioned H100/H200</strong> GPU nodes for multi-tenant ML workloads.</li>
                 <li>Deployed enterprise AI platform components — LiteLLM API gateway, Open WebUI, OpenClaw AI agent platform, Mattermost, shared PostgreSQL backend — containerized on isolated bridge networks.</li>
